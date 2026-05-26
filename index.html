@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abishek KM | Creative Director Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* 1. CORE STYLE & ULTRA MODERN NEON COLOR PALETTE */
+        :root {
+            --bg-dark: #0a0a0a;             /* Matte Obsidian Black */
+            --emerald: #00f0ff;             /* Cyber Neon Cyan */
+            --gold: #ff0055;                /* Neon Crimson Red */
+            --text-gray: #94a3b8;           /* Muted Steel Grey */
+            --card-bg: rgba(15, 15, 15, 0.95); /* Deep Charcoal Card Background */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* 2. LIVE BACKGROUND GRAPHICS WITH ADVANCED GRAIN MOVEMENT */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+
+        .mouse-glow {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(250, 0, 85, 0.12) 0%, rgba(0, 240, 255, 0.04) 50%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            transition: transform 0.08s ease-out;
+        }
+
+        /* Overlay Grain Texture for 90s Retro Vibe */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='noiseFilter'%3e%3cfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3e%3c/filter%3e%3crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3e%3c/svg%3e");
+        }
+
+        /* 3. SLIDE CONTAINER WITH ATTRACTION INTERACTION */
+        .slide-container {
+            width: 100%;
+            max-width: 1150px;
+            min-height: 620px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 0, 85, 0.15);
+            margin-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            justify-content: center;
+            border-radius: 24px;
+            box-shadow: 0 25px 55px rgba(0,0,0,0.85);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Dynamic scale tilt attraction on hover */
+        .slide-container:hover {
+            transform: scale(1.015) translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 35px 70px rgba(255, 0, 85, 0.12);
+        }
+
+        /* 4. TOTAL FONT REVEAL & ACCELERATION SYSTEM */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typography Styles with 90s Cinematic Contrast */
+        h1 { 
+            font-family: 'Bebas Neue', cursive; 
+            font-size: clamp(60px, 8vw, 110px); 
+            line-height: 0.85; 
+            letter-spacing: 3px; 
+            color: #fff;
+            text-transform: uppercase;
+        }
+        
+        h2.slide-title { 
+            font-size: 32px; 
+            font-weight: 900; 
+            border-left: 6px solid var(--gold); 
+            padding-left: 20px; 
+            margin-bottom: 45px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        h3 { font-size: 26px; color: #fff; margin-bottom: 15px; font-weight: 700; }
+        p { color: var(--text-gray); font-size: 17px; line-height: 1.7; margin-bottom: 15px; }
+
+        .gold-text { color: var(--gold); }
+        .emerald-text { color: var(--emerald); }
+
+        /* 5. AVATAR WITH DYNAMIC BREATHING CIRCULAR AURA */
+        .avatar-wrapper {
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.3);
+            animation: auraBreathe 4s infinite alternate ease-in-out;
+            margin: 0 auto;
+        }
+        
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes auraBreathe {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 85, 0.2); border-color: var(--gold); }
+            100% { transform: scale(1.04); box-shadow: 0 0 45px rgba(0, 240, 255, 0.4); border-color: var(--emerald); }
+        }
+
+        /* 6. SKILL BARS INTEGRATED WITH PROGRESS INDICATOR ANIMATION */
+        .skill-node { margin-bottom: 24px; }
+        .skill-info { display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; color: #fff; }
+        .bar-frame { background: #141414; height: 16px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,0,85,0.1); margin-top: 8px; }
+        .bar-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--emerald), var(--gold));
+            width: 0%;
+            border-radius: 20px;
+            transition: width 2.5s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* 7. SOFTWARE LOGO TAGS WITH FLOATING SEPARATION ANIMATION */
+        .logo-cloud { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px; }
+        .tech-tag {
+            background: rgba(15, 15, 15, 0.85);
+            border: 1px solid rgba(255,0,85,0.25);
+            padding: 15px 30px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            animation: tagFloat 3.5s infinite ease-in-out alternate;
+        }
+        
+        .tech-tag:nth-child(2) { animation-delay: 0.4s; border-color: rgba(255,255,255,0.2); color: #fff; }
+        .tech-tag:nth-child(3) { animation-delay: 0.8s; }
+        .tech-tag:nth-child(4) { animation-delay: 1.2s; border-color: rgba(255,255,255,0.2); color: #fff; }
+        .tech-tag:nth-child(5) { animation-delay: 1.6s; }
+
+        @keyframes tagFloat {
+            0% { transform: translateY(0); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+            100% { transform: translateY(-14px); border-color: var(--emerald); box-shadow: 0 15px 30px rgba(0,240,255,0.15); }
+        }
+
+        /* 8. 9:16 ACCENTED SMART PORTFOLIO VIDEO MATRIX GRID */
+        .video-matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; width: 100%; }
+        .video-deck { background: #0f0f0f; border: 1px solid rgba(255, 0, 85, 0.12); border-radius: 18px; padding: 15px; display: flex; flex-direction: column; transition: 0.3s ease; }
+        .video-deck:hover { transform: translateY(-6px); border-color: var(--emerald); }
+        .video-deck h4 { font-size: 13px; text-align: center; color: var(--gold); margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; }
+        
+        .aspect-box { width: 100%; height: 230px; background: #000; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #1a1a1a; }
+        .aspect-box video { width: 100%; height: 100%; object-fit: cover; }
+        
+        .sub-deck-menu { margin-top: auto; padding-top: 12px; text-align: center; border-top: 1px dashed rgba(255,0,85,0.15); }
+        .sub-deck-menu span { font-size: 10px; font-weight: 800; color: #525a66; display: block; text-transform: uppercase; margin-bottom: 8px; }
+        
+        .link-icons-row { display: flex; justify-content: center; gap: 6px; }
+        .icon-anchor { width: 26px; height: 26px; background: #1a1a1a; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; text-decoration: none; transition: 0.3s; border: 1px solid rgba(255,0,85,0.1); }
+        .icon-anchor:hover { background: #E1306C; transform: scale(1.2); color: #fff; }
+
+        /* 9. VENTURE DECKS BOX SYSTEM WITH BUTTON REDIRECTS */
+        .venture-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .venture-box { background: rgba(255,255,255,0.02); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,0,85,0.15); transition: 0.4s; }
+        .venture-box:hover { border-color: var(--emerald); background: rgba(0,240,255,0.02); transform: scale(1.02); }
+        
+        .instagram-click-btn {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 12px 28px;
+            border-radius: 30px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            display: inline-block;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+        .instagram-click-btn:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(220,39,67,0.35); }
+
+        /* 10. LET'S BUILD TOGETHER DECK TILES */
+        .contact-matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .contact-deck-tile {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 0, 85, 0.15);
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s ease;
+            display: block;
+        }
+        .contact-deck-tile:hover { border-color: var(--gold); background: #141414; transform: translateY(-8px); box-shadow: 0 15px 30px rgba(255,0,85,0.15); }
+        .contact-deck-tile i { font-size: 44px; margin-bottom: 15px; display: block; }
+        .contact-deck-tile p { font-size: 16px; font-weight: 800; color: var(--gold); margin: 0; letter-spacing: 1px; }
+        .contact-deck-tile span { display: block; color: #fff; font-size: 13px; margin-top: 8px; word-break: break-all; opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-canvas"></div>
+    <div class="mouse-glow" id="glow"></div>
+
+    <div class="slide-container">
+        <div class="reveal" style="text-align: center; margin: auto;">
+            <p style="letter-spacing: 15px; color: var(--gold); font-weight: 700; margin-bottom: 20px; font-size: 15px;">CREATIVE DIRECTOR PORTFOLIO</p>
+            <h1>ABISHEK <span class="emerald-text">KM</span></h1>
+            <div style="width: 160px; height: 4px; background: linear-gradient(90deg, var(--emerald), var(--gold)); margin: 30px auto;"></div>
+            <p style="font-size: 24px; color: #fff; font-weight: 400; letter-spacing: 2px;">VISUAL STORYTELLER • VIDEOGRAPHER • EDITOR</p>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title reveal">Creative Force</h2>
+        <div style="display: flex; align-items: center; gap: 60px; flex-wrap: wrap;">
+            <div class="avatar-wrapper reveal">
+                <img src="image.jpg" alt="Abishek KM" onerror="this.src='https://via.placeholder.com/325x325/0f0f0f/ff0055?text=Abishek+KM'">
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <h3 class="reveal" style="font-size: 38px; font-weight: 900;">ABISHEK <span class="gold-text">KM</span></h3>
+                <p class="reveal" style="color: var(--emerald); font-weight: 800; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase;">Founder & Creative Lead</p>
+                <p class="reveal">Based in Thrissur, Kerala, I am a Director and Video Editor driven by absolute visual excellence. My work masterfully blends 90s-inspired retro aesthetics with heavy-impact, high-performance modern editing workflows.</p>
+                <p class="reveal">I architect premium digital content strategies that transform brand blueprints into captivating social media realities.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title reveal">Primary Ventures</h2>
+        <div class="venture-grid">
+            <div class="venture-box reveal">
+                <h3 class="gold-text">EVERYTHING & EVERYWHERE</h3>
+                <p style="margin-top: 10px;">A high-energy media production powerhouse driving state-of-the-art commercial ads, high-conversion branding cuts, and startup promo portfolios.</p>
+                <a href="https://www.instagram.com/e.and.e_vlogs?igsh=MXVmd2N5Z2g0YTV4OA==" target="_blank" class="instagram-click-btn">Click Here <i class="fa-brands fa-instagram" style="margin-left: 5px;"></i></a>
+            </div>
+            <div class="venture-box reveal">
+                <h3 class="gold-text">COOLPIX PRODUCTION</h3>
+                <p style="margin-top: 10px;">Boutique premium cinema firm specializing in elite conceptual wedding visual blueprints, short-form storytelling, and stellar live events.</p>
+                <a href="https://www.instagram.com/coolpix.captures?igsh=MTY0MmJjaXA3OGp5dw==" target="_blank" class="instagram-click-btn">Click Here <i class="fa-brands fa-instagram" style="margin-left: 5px;"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="skills-deck-trigger">
+        <h2 class="slide-title reveal">Skill Proficiency</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin: auto 0;">
+            
+            <div class="skill-node reveal">
+                <div class="skill-info"><span>Videography</span><span>95%</span></div>
+                <div class="bar-frame"><div class="bar-progress" data-fill="95%"></div></div>
+            </div>
+            
+            <div class="skill-node reveal">
+                <div class="skill-info"><span>Video Editing</span><span>95%</span></div>
+                <div class="bar-frame"><div class="bar-progress" data-fill="95%"></div></div>
+            </div>
+            
+            <div class="skill-node reveal">
+                <div class="skill-info"><span>Script Writing</span><span>80%</span></div>
+                <div class="bar-frame"><div class="bar-progress" data-fill="80%"></div></div>
+            </div>
+            
+            <div class="skill-node reveal">
+                <div class="skill-info"><span>Direction</span><span>85%</span></div>
+                <div class="bar-frame"><div class="bar-progress" data-fill="85%"></div></div>
+            </div>
+            
+            <div class="skill-node reveal">
+                <div class="skill-info"><span>Visual Branding Strategies</span><span>70%</span></div>
+                <div class="bar-frame"><div class="bar-progress" data-fill="70%"></div></div>
+            </div>
+            
+            <div class="skill-node reveal">
+                <div class="skill-info"><span>Social Media Handling</span><span>75%</span></div>
+                <div class="bar-frame"><div class="bar-progress" data-fill="75%"></div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title reveal">Technical Tool Stack</h2>
+        <p class="reveal">The weaponized post-production tool ecosystems I leverage to process high-end cinematic assets.</p>
+        <div class="logo-cloud">
+            <div class="tech-tag reveal"><i class="fa-solid fa-scissors" style="color: #2ff5ff;"></i> CapCut</div>
+            <div class="tech-tag reveal"><i class="fa-solid fa-film" style="color: #ffaa00;"></i> VN Editor</div>
+            <div class="tech-tag reveal"><i class="fa-solid fa-palette" style="color: #00c3ff;"></i> Canva</div>
+            <div class="tech-tag reveal"><i class="fa-solid fa-clapperboard" style="color: #ea00ff;"></i> Premiere Pro</div>
+            <div class="tech-tag reveal"><i class="fa-solid fa-wand-magic-sparkles" style="color: #ff3c00;"></i> DaVinci Resolve</div>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title reveal">Video Portfolio Showcase</h2>
+        <div class="video-matrix">
+            
+            <div class="video-deck reveal">
+                <h4>Promotion</h4>
+                <div class="aspect-box"><video src="promotion.mp4" loop muted autoplay></video></div>
+                <div class="sub-deck-menu">
+                    <span>Add More</span>
+                    <div class="link-icons-row">
+                        <a href="https://www.instagram.com/reel/DK4n5f9SrEL/?igsh=NmtvZXd4MW5vcHox" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DQ_4VMeEml9/?igsh=MWFkaWQ0cGM0YnE5ag==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DQ6GzcLgNBw/?igsh=MTVsbm1maG15bXM1MA==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DPL9oeAkuNc/?igsh=YWd4emM0MDNqYzNp" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DKliqA6ybnU/?igsh=MWtta2ExdXZseXhqdg==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-deck reveal">
+                <h4>Automotive</h4>
+                <div class="aspect-box"><video src="automotive.mp4" loop muted autoplay></video></div>
+                <div class="sub-deck-menu">
+                    <span>Add More</span>
+                    <div class="link-icons-row">
+                        <a href="https://www.instagram.com/reel/DVHdsnwCMWN/?igsh=MWl3MThpYnhiZWp4MA==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DVAYWcWiXh3/?igsh=bDc5OWhpdnR1NWtz" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DTF6IlZkiFz/?igsh=ZTJyM2NkNGpxNGU5" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DSVBMMkCcGd/?igsh=MTVmbHcyd3FueXR6aA==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DVyAcYaAbRX/?igsh=aXg4dzVwaGw5OHpz" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-deck reveal">
+                <h4>Cinematic</h4>
+                <div class="aspect-box"><video src="cinematic.mp4" loop muted autoplay></video></div>
+                <div class="sub-deck-menu">
+                    <span>Add More</span>
+                    <div class="link-icons-row">
+                        <a href="https://www.instagram.com/reel/DXem1FPDJEz/?igsh=eThuNGxlcjdlMng5" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DSCMmdNEqmw/?igsh=Z2JldTYxdGFva3B2" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DS0Z3QNk9_o/?igsh=eHI2cGd1bmp0dDU3" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DWO4tceCbvk/?igsh=MTc2Y2F1M3Fycjg1Yg==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DVQm2mrCGct/?igsh=MWF5YWdqc3FtdnFnYw==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-deck reveal">
+                <h4>Creative</h4>
+                <div class="aspect-box"><video src="creative.mp4" loop muted autoplay></video></div>
+                <div class="sub-deck-menu">
+                    <span>Add More</span>
+                    <div class="link-icons-row">
+                        <a href="https://www.instagram.com/reel/DX8wB96qcCa/?igsh=MWhvN281djNyaDEwZg==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DV8Q198iSnI/?igsh=MWgzOWp4aTR2aTFiYg==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DNzjmmFUqYu/?igsh=c28wcjFpMGswaWFo" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/C_0nsQeSpK0/?igsh=MTM5Z3h2bWdrcHNxNg==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DYJ2DaKK5XK/?igsh=NHVhNXV6dWtpb3A=" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-deck reveal">
+                <h4>Food Content</h4>
+                <div class="aspect-box"><video src="food.mp4" loop muted autoplay></video></div>
+                <div class="sub-deck-menu">
+                    <span>Add More</span>
+                    <div class="link-icons-row">
+                        <a href="https://www.instagram.com/reel/DV1KdZpkl40/?igsh=MW05dTJvb2RldmNzeg==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DQO40RugJow/?igsh=MTgxdDZ1cnVnb2x1MQ==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DL6UeG5S7HD/?igsh=MXc4Z2tuODN0czB2dg==" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DNNLjIbg9tB/?igsh=eWdjdXoxeTJiNzJ4" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/reel/DQmJsNLAKdf/?igsh=N2RzaHd1cDY0NThj" target="_blank" class="icon-anchor"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <h2 class="slide-title reveal">Let's Build Together</h2>
+        <div class="contact-matrix">
+            
+            <a href="https://wa.me/919947542829" target="_blank" class="contact-deck-tile reveal">
+                <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+                <p>WHATSAPP</p>
+                <span>9947542829</span>
+            </a>
+
+            <a href="mailto:kmabishek17@gmail.com" class="contact-deck-tile reveal">
+                <i class="fa-solid fa-envelope" style="color: var(--gold);"></i>
+                <p>EMAIL</p>
+                <span>kmabishek17@gmail.com</span>
+            </a>
+
+            <a href="https://www.instagram.com/abi.2xn?igsh=MXBoczcyMGMzZXV2NA%3D%3D&utm_source=qr" target="_blank" class="contact-deck-tile reveal">
+                <i class="fa-brands fa-instagram" style="color: #E1306C;"></i>
+                <p>ABISHEK</p>
+                <span>@abi.2xn</span>
+            </a>
+
+            <a href="https://maps.google.com/?q=Choondal,Thrissur,Kerala" target="_blank" class="contact-deck-tile reveal">
+                <i class="fa-solid fa-location-dot" style="color: #FF3D00;"></i>
+                <p>LOCATION</p>
+                <span>Choondal, Thrissur</span>
+            </a>
+
+        </div>
+    </div>
+
+    <script>
+        // Realtime cursor positional calculation core tracker
+        const glow = document.getElementById('glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // Dynamic viewport bounds tracking calculation for text element reveal triggers
+        const reveals = document.querySelectorAll('.reveal');
+        const skillSection = document.getElementById('skills-deck-trigger');
+        const skillBars = document.querySelectorAll('.bar-progress');
+        let skillTriggered = false;
+
+        function runViewportEvaluator() {
+            const innerHeightBound = window.innerHeight;
+            
+            reveals.forEach(node => {
+                const elementTopDistance = node.getBoundingClientRect().top;
+                if (elementTopDistance < innerHeightBound - 60) {
+                    node.classList.add('active');
+                }
+            });
+
+            // Target skill card view bounds checking to trigger width progress bars
+            if (skillSection) {
+                const sectionTop = skillSection.getBoundingClientRect().top;
+                if (sectionTop < innerHeightBound - 100 && !skillTriggered) {
+                    skillBars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-fill');
+                    });
+                    skillTriggered = true; 
+                }
+            }
+        }
+
+        window.addEventListener('scroll', runViewportEvaluator);
+        window.addEventListener('load', runViewportEvaluator);
+
+        // Vector graphics layout architecture layer setup (Neon Grid Pattern)
+        function compileLiveVectorBackground() {
+            const canvasWrapper = document.getElementById('bg-canvas');
+            const structuralGridSvg = `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="luxGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,0,85,0.06)" stroke-width="0.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#luxGrid)" /></svg>`;
+            canvasWrapper.innerHTML = structuralGridSvg;
+        }
+        compileLiveVectorBackground();
+    </script>
+
+</body>
+</html>
